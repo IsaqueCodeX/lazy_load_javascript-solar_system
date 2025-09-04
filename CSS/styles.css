@@ -1,0 +1,87 @@
+/* Importação da fonte futurista do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+/* Variáveis de Cores para fácil customização */
+:root {
+    --cor-primaria: #00f2ff; /* Ciano elétrico */
+    --cor-brilho: rgba(0, 242, 255, 0.5);
+    --cor-fundo: #080a18; /* Azul bem escuro, quase preto */
+    --cor-container: rgba(20, 28, 58, 0.5);
+    --cor-texto: #e0e0e0; /* Branco suave */
+}
+
+/* Geral */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Melhora o controle de padding e bordas */
+}
+
+body {
+    background-color: var(--cor-fundo);
+    font-family: 'Orbitron', sans-serif; /* Nova fonte futurista */
+    color: var(--cor-texto);
+}
+
+.title {
+    text-align: center;
+    font-size: 2.5rem;
+    padding: 2rem;
+    color: var(--cor-primaria);
+    text-transform: uppercase;
+    /* Efeito de brilho (glow) no texto */
+    text-shadow: 0 0 5px var(--cor-brilho), 0 0 10px var(--cor-primaria);
+}
+
+/* Container principal com layout em Grid */
+.container {
+    display: grid;
+    /* Cria colunas flexíveis, no mínimo 350px e no máximo 1 fração do espaço */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem; /* Espaçamento entre os cards */
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Card de cada imagem */
+.image-container {
+    background-color: var(--cor-container);
+    border: 1px solid var(--cor-primaria);
+    padding: 1rem;
+    text-align: center;
+    border-radius: 8px; /* Cantos levemente arredondados */
+    /* Efeito de brilho no card */
+    box-shadow: 0 0 15px var(--cor-brilho);
+    overflow: hidden; /* Garante que a imagem não saia do card ao dar zoom */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.image-container:hover {
+    /* Leve elevação e brilho mais intenso ao passar o mouse */
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px var(--cor-primaria);
+}
+
+.image-container img {
+    width: 100%; /* Imagem sempre preenche o container */
+    height: 250px; /* Altura fixa para todos os cards */
+    object-fit: cover; /* Evita que a imagem se deforme */
+    display: block;
+    border-radius: 4px;
+    /* Transição suave para o efeito de zoom */
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* EFEITO DE ZOOM na imagem */
+.image-container:hover img {
+    transform: scale(1.1); /* Aumenta a imagem em 10% */
+}
+
+.image-container p {
+    font-weight: bold;
+    color: var(--cor-texto);
+    font-size: 1.4rem;
+    margin-top: 1rem;
+    text-shadow: 0 0 3px var(--cor-brilho);
+}
